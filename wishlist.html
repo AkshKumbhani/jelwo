@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wishlist - Jelwo</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container d-flex align-items-center">
+      <!-- Logo first, then delivery text -->
+      <a class="navbar-brand logo" href="index.html">
+        <img src="https://jelwo.myshopify.com/cdn/shop/files/jewelry-4-logo.png?v=1744805986&width=500"
+          alt="JELWO logo">
+      </a>
+      <span class="divider d-none d-md-inline-block">|</span>
+      <div class="delivery-text d-none d-md-block">
+        Free UK standard delivery on all orders.
+      </div>
+
+      <!-- push remaining items to the right -->
+      <div class="ms-auto d-flex align-items-center">
+        <div class="search-box d-none d-lg-block me-3">
+          <input type="text" placeholder="Search product...">
+          <i class="fa fa-search"></i>
+        </div>
+        <div class="top-icons d-none d-lg-flex align-items-center">
+          <i class="fa-regular fa-user me-3"></i>
+          <a href="wishlist.html" class="text-decoration-none text-dark">
+            <i class="fa-solid fa-heart me-1"></i><span id="wishlist-count">(5)</span>
+          </a>
+          <a href="cart.html" class="text-decoration-none text-dark">
+            <i class="fa-solid fa-bag-shopping ms-3 me-1"></i><span id="cart-count">(0)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navbar -->
+  <nav class="navbar navbar-expand-lg main-navbar">
+    <div class="container justify-content-between">
+
+      <!-- Phone on the left -->
+      <div class="phone d-none d-lg-flex align-items-center">
+        <i class="fa fa-headphones"></i> (220) 123 456 7890
+      </div>
+
+      <!-- Toggle for mobile menu -->
+      <div class="d-flex align-items-center d-lg-none ms-auto me-3">
+        <a href="cart.html" class="text-decoration-none text-dark d-flex align-items-center">
+          <i class="fa-solid fa-bag-shopping" style="color: #a47c6a; font-size: 1.25rem;"></i>
+          <span id="cart-count" class="ms-1" style="font-size: 14px; color: #a47c6a;">(0)</span>
+        </a>
+      </div>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Menu links centered -->
+      <div class="collapse navbar-collapse justify-content-center" id="navbarMenu">
+        <ul class="navbar-nav">
+          <li class="nav-item dropdown position-static">
+            <a class="nav-link dropdown-toggle" href="#" id="homeDropdown" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              HOME
+            </a>
+            <div class="dropdown-menu home-mega-menu shadow" aria-labelledby="homeDropdown">
+              <div class="container-fluid">
+                <div class="row text-center gx-3">
+                  <div class="col-lg-2 col-md-4 col-6 mb-3">
+                    <div class="home-item">
+                      <img src="https://jelwo.myshopify.com/cdn/shop/files/home6.jpg?v=1750230396&width=352"
+                        class="img-fluid" alt="Classic jewelry home demo">
+                      <p>06 Classic jewelry</p>
+                    </div>
+                  </div>
+                  <div class="col-lg-2 col-md-4 col-6 mb-3">
+                    <div class="home-item">
+                      <img
+                        src="https://jelwo.myshopify.com/cdn/shop/files/demo-menu-banner-1.jpg?v=1746178520&width=500"
+                        class="img-fluid" alt="Unique jewelry home demo">
+                      <p>01 Unique jewelry</p>
+                    </div>
+                  </div>
+                  <div class="col-lg-2 col-md-4 col-6 mb-3">
+                    <div class="home-item">
+                      <img
+                        src="https://jelwo.myshopify.com/cdn/shop/files/demo-menu-banner-2.jpg?v=1746178520&width=500"
+                        class="img-fluid" alt="Modern jewelry home demo">
+                      <p>02 Modern jewelry</p>
+                    </div>
+                  </div>
+                  <div class="col-lg-2 col-md-4 col-6 mb-3">
+                    <div class="home-item">
+                      <img
+                        src="https://jelwo.myshopify.com/cdn/shop/files/demo-menu-banner-3.jpg?v=1746178520&width=500"
+                        class="img-fluid" alt="Traditional jewelry home demo">
+                      <p>03 Traditional jewelry</p>
+                    </div>
+                  </div>
+                  <div class="col-lg-2 col-md-4 col-6 mb-3">
+                    <div class="home-item">
+                      <img
+                        src="https://jelwo.myshopify.com/cdn/shop/files/demo-menu-banner-4.jpg?v=1746178520&width=500"
+                        class="img-fluid" alt="Luxury jewelry home demo">
+                      <p>04 Luxury jewelry</p>
+                    </div>
+                  </div>
+                  <div class="col-lg-2 col-md-4 col-6 mb-3">
+                    <div class="home-item">
+                      <img
+                        src="https://jelwo.myshopify.com/cdn/shop/files/demo-menu-banner-5.jpg?v=1746178520&width=500"
+                        class="img-fluid" alt="Elegant jewelry home demo">
+                      <p>05 Elegant jewelry</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item dropdown position-static">
+            <a class="nav-link dropdown-toggle" href="#" id="shopDropdown" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              SHOP
+            </a>
+            <div class="dropdown-menu shop-mega-menu shadow border-0" aria-labelledby="shopDropdown">
+              <div class="container-fluid">
+                <div class="row">
+
+                  <!-- Column 1 -->
+                  <div class="col-lg-2 col-md-3 col-6 shop-col">
+                    <h6 class="menu-title">Earrings</h6>
+                    <ul class="list-unstyled">
+                      <li><a href="#">Blue heavy t-shirt</a></li>
+                      <li><a href="#">Brown sunglasses</a></li>
+                      <li><a href="#">Bucket shoes</a></li>
+                      <li><a href="#">Diamond rashmi ring</a></li>
+                      <li><a href="#">Floral gold bangle</a></li>
+                      <li><a href="#">Glitter diamond ring</a></li>
+                    </ul>
+                  </div>
+
+                  <!-- Column 2 -->
+                  <div class="col-lg-2 col-md-3 col-6 shop-col">
+                    <h6 class="menu-title">Necklace</h6>
+                    <ul class="list-unstyled">
+                      <li><a href="#">Rose gold rings</a></li>
+                      <li><a href="#">Brown sunglasses</a></li>
+                      <li><a href="#">Bucket shoes</a></li>
+                      <li><a href="#">Color print sandal</a></li>
+                      <li><a href="#">Floral gold bangle</a></li>
+                      <li><a href="#">Simple Pearl earrings</a></li>
+                    </ul>
+                  </div>
+
+                  <!-- Column 3 -->
+                  <div class="col-lg-2 col-md-3 col-6 shop-col">
+                    <h6 class="menu-title">Rings</h6>
+                    <ul class="list-unstyled">
+                      <li><a href="#">Blue heavy t-shirt</a></li>
+                      <li><a href="#">Brown sunglasses</a></li>
+                      <li><a href="#">Dark sunglasses</a></li>
+                      <li><a href="#">Half sleeve tshirt</a></li>
+                      <li><a href="#">Formal shirt</a></li>
+                      <li><a href="#">Gold nose pin</a></li>
+                    </ul>
+                  </div>
+
+                  <!-- Column 4 -->
+                  <div class="col-lg-2 col-md-3 col-6 shop-col">
+                    <h6 class="menu-title">Bracelets</h6>
+                    <ul class="list-unstyled">
+                      <li><a href="#">Blue heavy t-shirt</a></li>
+                      <li><a href="#">Brown sunglasses</a></li>
+                      <li><a href="#">Formal shoes</a></li>
+                      <li><a href="#">Formal shirt</a></li>
+                      <li><a href="#">Blue heavy t-shirt</a></li>
+                      <li><a href="#">Brown sunglasses</a></li>
+                    </ul>
+                  </div>
+
+                  <!-- Right Side Image -->
+                  <div class="col-lg-4 col-md-12 mt-4 mt-lg-0">
+                    <div class="offer-img">
+                      <img
+                        src="https://jelwo.myshopify.com/cdn/shop/files/jewelry-4-menu-banner.jpg?v=1742635152&width=352"
+                        class="img-fluid" alt="Jewelry offer banner">
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item dropdown position-static">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+              PRODUCTS
+            </a>
+
+            <div class="dropdown-menu products-mega-menu shadow border-0">
+              <div class="container">
+                <div class="row">
+
+                  <!-- LEFT SIDE TEXT -->
+                  <div class="col-lg-7">
+                    <div class="row text-columns">
+
+                      <div class="col-md-3 col-6">
+                        <h6 class="menu-title">Earrings</h6>
+                        <ul class="list-unstyled">
+                          <li><a href="#">Blue heavy t-shirt</a></li>
+                          <li><a href="#">Brown sunglasses</a></li>
+                          <li><a href="#">Bucket shoes</a></li>
+                          <li><a href="#">Iamond rashmi ring</a></li>
+                          <li><a href="#">Floral gold bangle</a></li>
+                          <li><a href="#">Glitter diamond ring</a></li>
+                        </ul>
+                      </div>
+
+                      <div class="col-md-3 col-6">
+                        <h6 class="menu-title">Bracelets</h6>
+                        <ul class="list-unstyled">
+                          <li><a href="#">Blue heavy t-shirt</a></li>
+                          <li><a href="#">Brown sunglasses</a></li>
+                          <li><a href="#">Formal shoes</a></li>
+                          <li><a href="#">Formal shirt</a></li>
+                          <li><a href="#">Blue heavy t-shirt</a></li>
+                          <li><a href="#">Brown sunglasses</a></li>
+                        </ul>
+                      </div>
+
+                      <div class="col-md-3 col-6">
+                        <h6 class="menu-title">Necklace</h6>
+                        <ul class="list-unstyled">
+                          <li><a href="#">Rose gold rings</a></li>
+                          <li><a href="#">Brown sunglasses</a></li>
+                          <li><a href="#">Bucket shoes</a></li>
+                          <li><a href="#">Color print sandal</a></li>
+                          <li><a href="#">Floral gold bangle</a></li>
+                          <li><a href="#">Simple Pearl earrings</a></li>
+                        </ul>
+                      </div>
+
+                      <div class="col-md-3 col-6">
+                        <h6 class="menu-title">Rings</h6>
+                        <ul class="list-unstyled">
+                          <li><a href="#">Blue heavy t-shirt</a></li>
+                          <li><a href="#">Brown sunglasses</a></li>
+                          <li><a href="#">Dark sunglasses</a></li>
+                          <li><a href="#">Half sleev tshirt</a></li>
+                          <li><a href="#">Formal shirt</a></li>
+                          <li><a href="#">Gold nose pin</a></li>
+                        </ul>
+                      </div>
+
+                    </div>
+                  </div>
+
+                  <!-- RIGHT SIDE SLIDER -->
+                  <div class="col-lg-5 mt-4 mt-lg-0">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                      <h6 class="mb-0">Popular Collection</h6>
+                      <div>
+                        <button class="btn slider-btn me-1" data-bs-target="#productSlider" data-bs-slide="prev">
+                          <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                        <button class="btn slider-btn" data-bs-target="#productSlider" data-bs-slide="next">
+                          <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div id="productSlider" class="carousel slide carousel-fade" data-bs-ride="carousel"
+                      data-bs-interval="3000">
+                      <div class="carousel-inner">
+
+                        <!-- Slide 1: [1, 2] -->
+                        <div class="carousel-item active">
+                          <div class="row g-2">
+                            <div class="col-6">
+                              <div class="product-box text-center">
+                                <span class="discount">66%</span>
+                                <img
+                                  src="https://jelwo.myshopify.com/cdn/shop/files/jewelry-product-6.jpg?v=1742442751&width=720"
+                                  class="img-fluid">
+                                <p class="price mt-3">From Rs. 15.00 <del>Rs. 20.00</del></p>
+                              </div>
+                            </div>
+                            <div class="col-6">
+                              <div class="product-box text-center">
+                                <span class="discount">64%</span>
+                                <img
+                                  src="https://jelwo.myshopify.com/cdn/shop/files/jewelry-product-51.jpg?v=1742445540&width=720"
+                                  class="img-fluid">
+                                <p class="price mt-3">Rs. 18.00 <del>Rs. 50.00</del></p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Slide 2: [3, 4] -->
+                        <div class="carousel-item">
+                          <div class="row g-2">
+                            <div class="col-6">
+                              <div class="product-box text-center">
+                                <span class="discount">64%</span>
+                                <img
+                                  src="https://jelwo.myshopify.com/cdn/shop/files/jewelry-product-52.jpg?v=1742445600&width=720"
+                                  class="img-fluid">
+                                <p class="price mt-3">Rs. 18.00 <del>Rs. 50.00</del></p>
+                              </div>
+                            </div>
+                            <div class="col-6">
+                              <div class="product-box text-center">
+                                <img
+                                  src="https://jelwo.myshopify.com/cdn/shop/files/jewelry-product-36.jpg?v=1742444776&width=720"
+                                  class="img-fluid">
+                                <p class="price mt-3">From Rs. 12.00</p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#">BLOG</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="pagesDropdown" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              PAGES
+            </a>
+            <ul class="dropdown-menu pages-dropdown shadow border-0" aria-labelledby="pagesDropdown">
+              <li class="dropdown-submenu">
+                <a class="dropdown-item d-flex justify-content-between align-items-center" href="#">
+                  About us
+                  <i class="fa-solid fa-angle-right small-arrow"></i>
+                </a>
+                <ul class="dropdown-menu shadow border-0">
+                  <li><a class="dropdown-item" href="#">About us</a></li>
+                  <li><a class="dropdown-item" href="#">About us 2</a></li>
+                </ul>
+              </li>
+              <li class="dropdown-submenu">
+                <a class="dropdown-item d-flex justify-content-between align-items-center" href="#">
+                  Contact
+                  <i class="fa-solid fa-angle-right small-arrow"></i>
+                </a>
+                <ul class="dropdown-menu shadow border-0">
+                  <li><a class="dropdown-item" href="#">Contact</a></li>
+                  <li><a class="dropdown-item" href="#">Contact 2</a></li>
+                </ul>
+              </li>
+              <li><a class="dropdown-item" href="#">Faq's</a></li>
+              <li><a class="dropdown-item" href="#">Privacy policy</a></li>
+              <li><a class="dropdown-item" href="#">Refund policy</a></li>
+              <li><a class="dropdown-item" href="#">Store location</a></li>
+              <li><a class="dropdown-item" href="#">Shipping & return</a></li>
+              <li><a class="dropdown-item" href="#">Terms & condition</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+
+      <!-- CTA button on the right -->
+      <a href="#" class="free-btn d-none d-lg-inline-block">
+        <i class="fa fa-home me-2"></i>FREE TRY AT HOME
+      </a>
+    </div>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Handle nested submenu interactions in PAGES dropdown
+    document.querySelectorAll('.dropdown-submenu').forEach(function (element) {
+      const arrow = element.querySelector('.small-arrow');
+      if (arrow) {
+        arrow.addEventListener('click', function (e) {
+          e.stopPropagation();
+          e.preventDefault();
+          let submenu = element.querySelector('.dropdown-menu');
+          if (submenu) {
+            let isVisible = submenu.style.display === 'block';
+            document.querySelectorAll('.dropdown-submenu .dropdown-menu').forEach(i => {
+              if (i !== submenu) i.style.display = 'none';
+            });
+            submenu.style.display = isVisible ? 'none' : 'block';
+          }
+        });
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.dropdown-submenu')) {
+        document.querySelectorAll('.dropdown-submenu .dropdown-menu').forEach(i => i.style.display = 'none');
+      }
+    });
+  </script>
+
+  <!-- Breadcrumb Section -->
+  <section class="wishlist-breadcrumb">
+    <div class="container text-center">
+      <p class="breadcrumb-nav"><a href="index.html" class="text-white text-decoration-none">HOME</a> - WISHLIST</p>
+      <h1 class="breadcrumb-title">Wishlist</h1>
+    </div>
+  </section>
+
+  <!-- Wishlist Content -->
+  <section class="wishlist-section py-5">
+    <div class="container">
+      <div class="row gy-5" id="wishlistContainer">
+        <!-- Wishlist items will be dynamically injected here -->
+        <div class="col-12 text-center py-5" id="emptyWishlistMsg">
+          <h3 class="mb-4">Your wishlist is empty</h3>
+          <a href="index.html" class="add-to-cart-wishlist text-decoration-none rounded-pill px-4">RETURN TO SHOP</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="jelwo-footer">
+    <div class="container py-2">
+      <!-- Main Footer Columns -->
+      <div class="row gy-5 pb-5 pt-5">
+        <!-- Column 1: JELWO Branding & Contact -->
+        <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
+          <div class="footer-logo mb-4">
+            <a href="index.html">
+              <img src="https://jelwo.myshopify.com/cdn/shop/files/jewelry-4-logo.png?v=1744805986&width=500" alt="JELWO logo">
+            </a>
+          </div>
+          <div class="footer-contact-details pe-lg-5">
+            <div class="d-flex align-items-start gap-3 mb-4">
+              <i class="fa-solid fa-location-dot mt-1 text-brown"></i>
+              <p class="mb-0">55 East 10th street, new york, ny 10003, united states</p>
+            </div>
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <i class="fa-solid fa-phone text-brown"></i>
+              <p class="mb-0">+ (220) 123 456 7890</p>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <i class="fa-solid fa-envelope text-brown"></i>
+              <p class="mb-0">demo123546@gmail.com</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: Information -->
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="footer-widget-title">Information</h5>
+          <ul class="footer-link-list list-unstyled">
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Contact us</a></li>
+            <li><a href="#">Faq's</a></li>
+            <li><a href="#">News</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Privacy & terms -->
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="footer-widget-title">Privacy & terms</h5>
+          <ul class="footer-link-list list-unstyled">
+            <li><a href="#">Privacy policy</a></li>
+            <li><a href="#">Refund policy</a></li>
+            <li><a href="#">Shipping & return</a></li>
+            <li><a href="#">Terms & condition</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Category -->
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="footer-widget-title">Category</h5>
+          <ul class="footer-link-list list-unstyled">
+            <li><a href="#">Rings</a></li>
+            <li><a href="#">Earring</a></li>
+            <li><a href="#">Pendant</a></li>
+            <li><a href="#">Necklaces</a></li>
+            <li><a href="#">Bracelets</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 5: Visit store -->
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="footer-widget-title">Visit store</h5>
+          <div class="footer-opening-hours">
+            <p class="mb-2">Mon - sat : 10am - 11pm</p>
+            <p class="mb-2">Sun : 10am - 4pm</p>
+            <p class="fw-bold text-dark mt-3">7 Days a week</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social Icons Horizontal Row -->
+      <div class="footer-social-bar py-0">
+        <div class="d-flex justify-content-center gap-3">
+          <a href="#" class="footer-social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="footer-social-icon"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="footer-social-icon"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="footer-social-icon"><i class="fa-brands fa-pinterest-p"></i></a>
+          <a href="#" class="footer-social-icon"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Subscription Row -->
+      <div class="footer-subscription-row pb-4 pt-1">
+        <div class="d-flex align-items-center justify-content-center flex-wrap gap-2">
+          <div class="sub-text-wrapper">
+            <h6 class="mb-0 sub-text">Subscribe and get 15% discount.</h6>
+          </div>
+          <div class="sub-form-wrapper">
+            <form class="d-flex footer-sub-form gap-3 align-items-center">
+              <input type="email" placeholder="Enter your email" class="form-control footer-sub-input" required>
+              <button type="submit" class="btn btn-brown">SUBSCRIBE</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="footer-copyright-bar py-4 position-relative">
+      <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <p class="mb-0 copyright-text">Copyright © 2026 by spacingtech</p>
+        <div class="d-flex align-items-center gap-4">
+          <div class="payment-methods d-flex gap-2">
+            <img src="https://cdn-icons-png.flaticon.com/512/196/196578.png" alt="Visa">
+            <img src="https://cdn-icons-png.flaticon.com/512/196/196561.png" alt="Mastercard">
+            <img src="https://cdn-icons-png.flaticon.com/512/196/196539.png" alt="Amex">
+            <img src="https://cdn-icons-png.flaticon.com/512/196/196566.png" alt="PayPal">
+            <img src="https://cdn-icons-png.flaticon.com/512/196/196550.png" alt="Diners">
+            <img src="https://cdn-icons-png.flaticon.com/512/196/196547.png" alt="Discover">
+          </div>
+          <!-- Scroll to Top Button moved here for side-alignment -->
+          <button id="scrollToTopFooter" class="btn scroll-top-btn"><i class="fa-solid fa-arrow-up"></i></button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
